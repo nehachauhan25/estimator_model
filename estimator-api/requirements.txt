@@ -1,0 +1,13 @@
+# python-backend/main.py
+from fastapi import FastAPI
+import httpx
+
+app = FastAPI()
+ML_API_URL = "http://task1-container:800/predict"
+
+@app.post("/estimate")
+async def estimate(data: dict):
+    # Logic to handle validation and history can live here
+    async with httpx.AsyncClient() as client:
+        response = await client.post(ML_API_URL, json=data)
+        return response.json()
